@@ -24,7 +24,6 @@ Python 3.10–3.12 and a CUDA-capable GPU are recommended. Install the CUDA-enab
 pip install -r requirements.txt
 ```
 
-The original AND implementation uses a native PyTorch selective state-space fallback when `mamba_ssm` is unavailable. The recorded AND training configuration used this fallback. For the same implementation, use an environment without `mamba_ssm`.
 
 ## Datasets
 
