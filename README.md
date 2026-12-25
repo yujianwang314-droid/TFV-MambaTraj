@@ -44,9 +44,6 @@ Run from the repository root:
 python train.py --data-root /path/to/JAAD --image-root /path/to/JAAD/images --seed 0
 ```
 
-The training configuration is in `configs/and.yml`. It uses 15 observed frames, 45 predicted frames, 20 hypotheses and one shared trajectory decoder. All model parameters are initialized from scratch. The original AND recipe uses 40 epochs, an effective batch size of 128, a micro-batch size of 96, and Adam with learning rates of 0.001 for the main network and 0.0005 for the visual encoder. Training saves the best checkpoint according to validation 1.5-second bounding-box MSE.
-
-For GPUs with less memory, use `--micro-batch 8` with the original effective batch size.
 
 ## Acknowledgments
 
