@@ -1,0 +1,9 @@
+torch==2.8.0
+torchvision==0.23.0
+numpy==1.26.4
+Pillow
+PyYAML
+yacs
+scikit-learn
+opencv-python
+dill

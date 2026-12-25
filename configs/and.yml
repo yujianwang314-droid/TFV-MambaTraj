@@ -1,0 +1,84 @@
+name: TFV-MambaTraj-AND
+frames:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+image_size: 96
+pedestrian_expansion: 1.25
+context_expansion: 3.0
+image_root: data/JAAD/images
+raw_pixel_store: ''
+epochs: 40
+batch_size: 96
+workers: 0
+reader_threads: 4
+learning_rate: 0.001
+weight_decay: 0.0
+warmup_epochs: 0
+gradient_norm: 5.0
+visual_bfloat16: true
+model:
+  DEVICE: cuda
+  METHOD: BiTraPNP
+  INIT_CKPT: ''
+  MODEL:
+    BEST_OF_MANY: true
+    K: 20
+    LATENT_DIM: 32
+    LATENT_SAMPLING: learned_modes
+    LATENT_MODE_NOISE: 0.2
+    LOSS_MODE: independent_bom
+    DECODER_HEADS: 1
+    MODE_CONDITIONING: true
+    MODE_DIRECT_DECODER_BIAS: true
+    PRED_LEN: 45
+    INPUT_EMBED_SIZE: 256
+    ENC_HIDDEN_SIZE: 256
+    DEC_INPUT_SIZE: 256
+    DEC_HIDDEN_SIZE: 256
+    DEC_OUTPUT_DIM: 4
+    MOTION_ENCODER: tf_bimamba
+    MOTION_INPUT_NORMALIZATION: zero-one
+    MOTION_MAMBA_D_STATE: 64
+    MOTION_MAMBA_EXPAND: 2
+    MOTION_FREQUENCY_FUSION: input_gate
+    MOTION_SPECTRAL_HIDDEN_DIM: 64
+    MOTION_ATTENTION_HEADS: 4
+    WITH_RGB: false
+    RGB_BACKBONE_PRETRAINED: false
+    WITH_ATTRIBUTES: true
+  DATASET:
+    NAME: JAAD
+    ROOT: data/JAAD
+    ATTRIBUTES_PATH: ''
+    BBOX_TYPE: cxcywh
+    NORMALIZE: zero-one
+    MIN_BBOX:
+    - 0
+    - 0
+    - 0
+    - 0
+    MAX_BBOX:
+    - 1920
+    - 1080
+    - 1920
+    - 1080
+effective_batch: 128
+visual_learning_rate: 0.0005
+milestones:
+- 25
+- 40
+gamma: 0.2
+kl_max: 100.0
