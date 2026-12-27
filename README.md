@@ -34,7 +34,7 @@ Download and prepare the datasets using their official tools and instructions:
 
 For the included JAAD training entry point, point `--data-root` to the official JAAD annotations and split files, and `--image-root` to the extracted RGB frame directory (containing `video_XXXX/00000.png` files). The annotation database is generated locally by the JAAD API. The observed bounding boxes are used to crop pedestrian and surrounding context images on demand.
 
-The repository contains the original AND training implementation for JAAD. The framework figure and abstract describe the revised manuscript. PIE preparation follows the official dataset tools.
+The repository contains the original  training implementation for JAAD. The framework figure and abstract describe the revised manuscript. PIE preparation follows the official dataset tools.
 
 ## Training
 
